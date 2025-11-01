@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width", initial-scale="1.0">
+<title>Admin Page</title>
+<link rel="stylesheet" href="/styleAdmin.css">
+</head>
+<body data-role="admin">
+   <div class="container"> 
+   <div class="tab_box">
+    <button class="tab_btn active">Home</button>
+       <button class="tab_btn">Usuarios</button>
+          <button class="tab_btn">Clientes</button>
+             <button class="tab_btn">Productos</button>
+             <div class="line"></div>
+   </div>
+      <div class="content_box"> 
+    <div class="content active">
+        <h2>Home</h2>
+        <p>Bienvenido Usuario eres administrador,
+            tu puedes, modificar productos, crear productos
+            modificar Usuario y clientes
+        </p>
+    </div>
+
+   <div class="content">
+    <h2>Usuarios</h2>
+
+    <!-- Caja de búsqueda por ID -->
+    <div class="search-box">
+        <input type="number" id="inputBuscarId" placeholder="Buscar por ID">
+        <button id="btnBuscarId">Buscar</button>
+        <button id="btnReset">Mostrar todos</button>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="table-container">
+        <table id="tablaUsuarios" class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Username</th>
+                    <th>Contraseña</th>
+                    <th>Estado</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Se llenará con JS -->
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- .......................cliente xd........................... -->
+<div class="content">
+    <h2>Clientes</h2>
+
+    <div class="search-box">
+        <input type="number" id="inputBuscarClienteId" placeholder="Buscar por ID">
+        <button id="btnBuscarClienteId">Buscar</button>
+        <button id="btnResetCliente">Mostrar todos</button>
+    </div>
+
+    <div class="table-container">
+        <table id="tablaClientes" class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>NIT</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- .......................producto xd........................... -->
+<div class="content">
+    <h2>Productos</h2>
+
+    <div class="search-box">
+        <input type="number" id="inputBuscarProductoId" placeholder="Buscar por ID">
+        <button id="btnBuscarProductoId">Buscar</button>
+        <button id="btnResetProducto">Mostrar todos</button>
+    </div>
+
+    <div class="table-container">
+       <table id="tablaProductos" class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Stock</th>
+                    <th>PrecioV.</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+<script src="./scristsAdmin/scriptAdmin.js"></script>
+<script src="./scristsAdmin/scriptCliente.js"></script>
+<script src="./scristsAdmin/scriptProducto.js"></script>
+</body>
+</html>

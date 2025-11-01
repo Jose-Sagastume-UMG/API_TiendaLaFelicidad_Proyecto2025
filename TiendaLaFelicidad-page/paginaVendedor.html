@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel del Vendedor</title>
+<link rel="stylesheet" href="./styleVendedor.css">
+</head>
+<body data-role="vendedor">
+   <div class="container"> 
+       <!-- Barra de pestañas -->
+       <div class="tab_box">
+            <button class="tab_btn active">Home</button>
+
+            <button class="tab_btn">Productos</button>
+            <button class="tab_btn">Facturación</button>
+            <div class="line"></div>
+       </div>
+
+       <div class="content_box"> 
+        <!-- HOME -->
+        <div class="content active">
+            <h2>Bienvenido Vendedor</h2>
+            <p>Podés realizar ventas, ver tus registros de facturación y manejar el stock de productos.</p>
+        </div>
+
+      
+
+       <!-- PRODUCTOS -->
+<div class="content">
+    <h2>Productos</h2>
+    <div class="search-box">
+        <input type="number" id="inputBuscarProductoId" placeholder="Buscar por ID">
+        <button id="btnBuscarProductoId">Buscar</button>
+        <button id="btnResetProducto">Mostrar todos</button>
+    </div>
+
+    <div class="table-container">
+        <table id="tablaProductos" class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Stock</th>
+                    <th>PrecioV.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Aquí se cargan productos disponibles sin poder editarlos  -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        <!-- FACTURACIÓN -->
+<div class="content">
+    <h2>Facturación</h2>
+
+    <!-- Búsqueda de cliente -->
+    <div class="search-box">
+        <input type="text" id="inputBuscarClienteFactura" placeholder="Buscar cliente por NIT">
+        <button id="btnBuscarClienteFactura">Buscar Cliente</button>
+        <button id="btnCF">CF</button>
+    </div>
+
+    <!-- Datos del cliente -->
+    <div id="datosClienteFactura" style="margin-top: 10px;">
+        <label>Nombre:</label>
+        <input type="text" id="nombreClienteFactura" placeholder="Nombre del cliente">
+
+        <label>NIT:</label>
+        <input type="text" id="nitClienteFactura" placeholder="NIT o CF">
+
+        <label>Dirección:</label>
+        <input type="text" id="direccionClienteFactura" placeholder="Dirección del cliente">
+    </div>
+
+    <!-- Catálogo de productos -->
+    <h3 style="margin-top:20px;">Productos disponibles</h3>
+    <div class="table-container">
+        <table id="tablaProductosFactura" class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Agregar</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Carrito -->
+    <h3 style="margin-top:20px;">Carrito de venta</h3>
+    <div class="table-container">
+        <table id="tablaFactura" class="user-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Total y guardar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+        <h3>Total: Q<span id="totalFactura">0.00</span></h3>
+        <button id="btnGuardarFactura">Guardar Factura</button>
+    </div>
+</div>
+
+<script src="./scristsAdmin/scriptProducto.js"></script>
+<script src="./scristsAdmin/scriptFactura.js"></script>
+<script src="./scristsAdmin/tabVendedor.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
